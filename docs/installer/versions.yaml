@@ -21,10 +21,24 @@
 ##         - "注意点 2"
 
 releases:
+  - version: "v4.2.0"
+    label: "IB-Link v4.2.0"
+    release_date: "2026-07-08"
+    status: "current"
+    summary: "v4系列の機能追加版"
+    changes:
+      - "LLM、音声モデルOFFタイマー機能追加"
+    downloads:
+      - arch: "x64"
+        title: "Windows 11 x64 (Intel)"
+        filename: "IB_Link_Setup_v4.2.0_win-x64_Intel.exe"
+        url: "https://j-aic.sakura.ne.jp/ib-link/IB_Link_Setup_v4.2.0_win-x64_Intel.exe"
+        checksum: ""
+
   - version: "v4.0.0"
     label: "IB-Link v4.0.0"
     release_date: "2026-01-29"
-    status: "current"
+    status: "archived"
     summary: "新バージョンv4"
     changes:
       - "イニシャライズ再実行機能追加"
