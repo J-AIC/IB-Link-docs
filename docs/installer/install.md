@@ -1,4 +1,4 @@
-# IB-Link インストール手順書（v4.0）
+# IB-Link インストール手順書（v4.2）
 
 ## 1. 概要
 
@@ -21,7 +21,7 @@
 
 ### 3.1 セットアップの起動（Welcome 画面）
 
-![Welcome 画面](images/page-040_img-001.png)
+![セットアップの起動](images/page-040_img-001.png)
 
 1. セットアップファイルをダブルクリックして起動します。
 2. 「Welcome to the IB Link Setup Wizard」と表示されたら、他のアプリケーションを終了したうえで **［Next］** をクリックします。
@@ -33,14 +33,14 @@
 ![インストール先選択](images/page-040_img-002.png)
 
 1. 「Select Destination Location」画面でインストール先フォルダを確認します。
-2. 既定値で問題ない場合は、そのまま **［Next］** をクリックします。
-3. 変更したい場合は **［Browse…］** をクリックして任意のフォルダを選択し、**［Next］** をクリックします。
+2.  **Recommended (default path)** の既定値で問題ない場合は、そのまま **［Next］** をクリックします。
+3. 変更したい場合は、 **Custom (choose your own path)** に変更し、**［Browse…］** をクリックして任意のフォルダを選択し、**［Next］**  をクリックします。
 
 ---
 
 ### 3.3 一般オプション（ショートカット・自動起動）
 
-![一般オプション](images/page-040_img-003.png)
+<img src="images/page-040_img-003.png" alt="一般オプション" style="zoom:150%;" />
 
 1. 「General Options」画面で以下を必要に応じて設定します。
    - **Create a desktop icon**：デスクトップにショートカットを作成する
@@ -51,7 +51,7 @@
 
 ### 3.4 Visual C++ ランタイムの導入
 
-![Visual C++ Redistributable](images/page-040_img-004.png)
+<img src="images/page-040_img-004.png" alt="Visual C++ Redistributable" style="zoom: 150%;" />
 
 1. 「Visual C++ Redistributable」画面で  
    **Download and install Microsoft Visual C++ Redistributable 2015-2022 (x64)** にチェックが入っていることを確認します。
@@ -61,7 +61,7 @@
 
 ### 3.5 Vulkan SDK の導入（Intel GPU 加速）
 
-![Vulkan SDK](images/page-040_img-005.png)
+<img src="images/page-040_img-005.png" alt="Vulkan SDK" style="zoom:150%;" />
 
 1. 「Vulkan SDK」画面で  
    **Install Vulkan SDK (required for Intel IPEX-LLM GPU acceleration)** にチェックが入っていることを確認します。
@@ -71,7 +71,7 @@
 
 ### 3.6 Git の導入（モデルのダウンロード・更新）
 
-![Git](images/page-040_img-006.png)
+<img src="images/page-040_img-006.png" alt="Git" style="zoom:150%;" />
 
 1. 「Git」画面で  
    **Install Git (required for model downloads and updates)** にチェックが入っていることを確認します。
@@ -81,7 +81,7 @@
 
 ### 3.7 データベースオプション（PostgreSQL + pgvector）
 
-![データベースオプション](images/page-040_img-007.png)
+<img src="images/page-040_img-007.png" alt="データベースオプション" style="zoom:150%;" />
 
 1. 「Database Options」画面で  
    **Install PostgreSQL database with pgvector extension** にチェックが入っていることを確認します。
@@ -91,9 +91,9 @@
 
 ### 3.8 データベースパスワード設定
 
-![PostgreSQL パスワード未入力](images/page-040_img-008.png)
+<img src="images/page-040_img-008.png" alt="PostgreSQL パスワード未入力" style="zoom:150%;" />
 
-![PostgreSQL パスワード入力済み](images/page-040_img-009.png)
+<img src="images/page-040_img-009.png" alt="PostgreSQL パスワード入力済み" style="zoom:150%;" />
 
 1. 「Database Password」画面で、PostgreSQL のパスワードを設定します。
 2. **PostgreSQL Password** に **8 文字以上**のパスワードを入力します。
@@ -105,7 +105,7 @@
 
 ### 3.9 Python 環境（Whisper サーバー）
 
-![Python Environment](images/page-040_img-010.png)
+<img src="images/page-040_img-010.png" alt="Python Environment" style="zoom:150%;" />
 
 1. 「Python Environment」画面で  
    **Setup Python environment for Whisper server** にチェックが入っていることを確認します。
@@ -113,14 +113,14 @@
 
 ---
 
-### 3.10 モデル設定（Gemma 3 4B）
+### 3.10 モデル設定（Qwen3.5 2B）
 
-![モデルオプション](images/page-040_img-011.png)
+<img src="images/page-040_img-011.png" alt="モデルオプション" style="zoom:150%;" />
 
 1. 「Model Options」画面で以下を確認します。
    - **Load model automatically on startup**：IB-Link 起動時に自動でモデルを読み込む（通常は ON 推奨）
-   - **Download Gemma 3 4B models during installation (main + vision)**：インストール時にモデルをダウンロード（推奨）
-2. 画面の案内どおり、モデル合計サイズは **約 3.4GB（main 約 2.5GB + vision 約 851MB）** です。ディスク容量と通信環境を確認してください。
+   - **Download Qwen3.5 2B model during installation**：インストール時にモデルをダウンロード（推奨）
+2. 画面の案内どおり、モデル合計サイズは **約 3.2GB** です。ディスク容量と通信環境を確認してください。
 3. **［Next］** をクリックします。
 
 ---
@@ -204,61 +204,61 @@
 
 #### 4.4.1 事前確認
 
-- IB-Link を起動し、左メニューの `Setup` を開きます。
-- 画面下部の `Activity Log` に失敗理由（例：ネットワークエラー、依存関係の導入失敗など）が表示されている場合は、先に内容を確認します。
+- IB-Link を起動し、左メニューの **[Setup]** を開きます。
+- 画面下部の **Activity Log** に失敗理由（例：ネットワークエラー、依存関係の導入失敗など）が表示されている場合は、先に内容を確認します。
 
 #### 4.4.2 ネットワークエラー（Prerequisites）が出る場合
 
 依存コンポーネント（例：Visual C++ Redistributable）の取得でネットワークが必要になる場合があります。
 
-1. `Network Connection Required` の警告が表示されたら、ネットワーク接続を確認します。
-2. 右側の `Retry` をクリックして再試行します。
-3. 繰り返し失敗する場合は、警告内に表示されるダウンロード URL から手動導入し、再度 `Retry` をクリックします。
+1. **「Network Connection Required」** の警告が表示されたら、ネットワーク接続を確認します。
+2. 右側の **[Retry]** をクリックして再試行します。
+3. 繰り返し失敗する場合は、警告内に表示されるダウンロード URL から手動導入し、再度 **[Retry]** をクリックします。
 
 ![図: ネットワーク接続が必要](images/page-040_img-060.png)
 
 #### 4.4.3 再イニシャライズ（再実行）の実施
 
-1. 左メニューから `Setup` を開き、`Initialization Complete`（または Setup 画面）まで進んでいることを確認します。
-2. `Re-run Initialization Steps` で、再実行したいステップにチェックを入れます。
-3. `Re-initialize Selected` をクリックして再実行します。
+1. 左メニューから **[Setup]** を開き、「Initialization Complete（または Setup 画面）」まで進んでいることを確認します。
+2. 「Re-run Initialization Steps」で、再実行したいステップにチェックを入れます。
+3.  **[Re-initialize Selected]** をクリックして再実行します。
 
 ![図: 再実行ステップ選択（全体）](images/page-040_img-061.png)
 
 ##### 4.4.3.1 Prerequisites（前提条件）を再実行する例
 
-1. `Prerequisites` にチェックを入れます。
-2. `Re-initialize Selected` をクリックします。
+1. **[Prerequisites]** にチェックを入れます。
+2. **[Re-initialize Selected]** をクリックします。
 
 ![図: Prerequisites を選択](images/page-040_img-062.png)
 
-実行中はステップが `In Progress` になり、進捗とログが更新されます。
+実行中はステップが 「In Progress」になり、進捗とログが更新されます。
 
 ![図: Prerequisites 再実行中](images/page-040_img-063.png)
 
-完了すると当該ステップが `Done`（緑のチェック）になります。
+完了すると当該ステップが「Done」（緑のチェック）になります。
 
 ![図: Prerequisites 完了](images/page-040_img-064.png)
 
 ##### 4.4.3.2 Whisper を再実行する例
 
-1. `Whisper` にチェックを入れます。
-2. `Re-initialize Selected` をクリックします。
+1. **[Whisper]** にチェックを入れます。
+2. **[Re-initialize Selected]** をクリックします。
 
 ![図: Whisper を選択](images/page-040_img-065.png)
 
-実行中は `Whisper Setup` が `In Progress` になり、進捗が表示されます。
+実行中は Whisper Setupが「In Progress」になり、進捗が表示されます。
 
 ![図: Whisper 再実行中](images/page-040_img-066.png)
 
-完了すると `Whisper` が `Done` になります。
+完了するとWhisperが「Done」になります。
 
 ![図: Whisper 完了](images/page-040_img-067.png)
 
 ##### 4.4.3.3 Models（Chat Model）を再実行する例
 
-1. `Models` にチェックを入れます。
-2. `Re-initialize Selected` をクリックします。
+1. **[Models]** にチェックを入れます。
+2. **[Re-initialize Selected]** をクリックします。
 
 ![図: Models を選択](images/page-040_img-068.png)
 
@@ -266,17 +266,17 @@
 
 ![図: Models 再実行中](images/page-040_img-069.png)
 
-完了すると `Models` が `Done` になります。
+完了するとModelsが「Done」になります。
 
 ![図: Models 完了](images/page-040_img-070.png)
 
 #### 4.4.4 再実行がうまくいかない場合の確認ポイント
 
-- **ログ確認**: `Setup` 画面の `Activity Log` を確認し、失敗要因（ネットワーク、権限、容量、依存導入など）を切り分けます。  
-  例：`C:\Users\<ユーザー名>\.iblink\logs\initialization_*.log`
+- **ログ確認**: 「Setup」 画面のActivity Logを確認し、失敗要因（ネットワーク、権限、容量、依存導入など）を切り分けます。  
+  例：「C:\Users\<ユーザー名>\.iblink\logs\initialization_*.log」
 - **ネットワーク**: 企業プロキシ／FW 環境では外部取得がブロックされることがあります。必要に応じて手動導入後に再実行します。
 - **権限**: 依存導入で管理者権限が必要になることがあります。
-- **ディスク容量**: `Models` 再実行はモデル取得で容量が必要です。
+- **ディスク容量**: 「Models」再実行はモデル取得で容量が必要です。
 
 ---
 
@@ -307,7 +307,7 @@
 
 1. **スタートメニュー** → **設定** を開きます。
 2. **アプリ** → **インストールされているアプリ** を開きます。
-3. 画面上部の検索ボックスに `ib` と入力し、**IB Link** を表示させます。
+3. 画面上部の検索ボックスに **「ib」** と入力し、**IB Link** を表示させます。
 
 ![インストールされている IB Link の一覧](images/page-040_img-050.png)
 
@@ -318,8 +318,8 @@
 
 ### 6.3 アンインストールの開始
 
-1. アンインストールしたい **IB Link** の行の右端にある **…（3点リーダー）** をクリックします。
-2. 表示されたメニューから **「アンインストール」** を選択します。
+1. アンインストールしたい **IB Link** の行の右端にある **[…]（3点リーダー）** をクリックします。
+2. 表示されたメニューから **[アンインストール]** を選択します。
 
 ![IB Link のアンインストール選択](images/page-040_img-052.png)
 
@@ -329,7 +329,7 @@
 
 IB Link のアンインストーラーが起動し、削除する項目を選択する画面が表示されます。
 
-![削除コンポーネント選択画面](images/page-040_img-053.png)
+<img src="images/page-040_img-053.png" alt="削除コンポーネント選択画面"  />
 
 各項目の意味は以下のとおりです。
 
@@ -354,11 +354,11 @@ IB Link のアンインストーラーが起動し、削除する項目を選択
 
 データベースも含めて完全削除したい場合は、次の操作を行います。
 
-1. **「Database (PostgreSQL data and configuration)」にチェック**を入れます。
-2. **「Enter database password to confirm removal」** に、導入時に設定した **PostgreSQL のパスワード** を入力します。
-3. 必要に応じて削除したい項目にチェックを入れ、**「OK」** をクリックします。
+1. **[Database (PostgreSQL data and configuration)]** にチェックを入れます。
+2. **[Enter database password to confirm removal]** に、導入時に設定した **PostgreSQL のパスワード** を入力します。
+3. 必要に応じて削除したい項目にチェックを入れ、**[OK]** をクリックします。
 
-![Database を含めた削除設定（パスワード入力）](images/page-040_img-054.png)
+<img src="images/page-040_img-054.png" alt="Database を含めた削除設定（パスワード入力）"  />
 
 > **注意**  
 > Database を削除すると、IB Link に保存されていたデータは元に戻せません。
@@ -369,13 +369,13 @@ IB Link のアンインストーラーが起動し、削除する項目を選択
 
 Vulkan SDK / Git を **IB-Link 導入のためにのみ** インストールした場合に限り、チェックを入れて削除できます。
 
-![Vulkan SDK / Git の削除を含めた選択例](images/page-040_img-055.png)
+<img src="images/page-040_img-055.png" alt="Vulkan SDK / Git の削除を含めた選択例"  />
 
 ---
 
 ### 6.7 アンインストール確認
 
-確認ダイアログが表示されたら、問題なければ **「はい (Y)」** をクリックします。
+確認ダイアログが表示されたら、問題なければ  **[はい (Y)]** をクリックします。
 
 ![IB Link 削除の確認](images/page-040_img-056.png)
 
@@ -387,17 +387,25 @@ Vulkan SDK / Git を **IB-Link 導入のためにのみ** インストールし�
 
 ![アンインストール進行中](images/page-040_img-057.png)
 
-※ 途中でユーザーアカウント制御（UAC）が表示された場合は、内容を確認のうえ許可してください。
+### 6.9 ユーザー アカウント制御（UAC）の確認
+
+ 途中でユーザーアカウント制御（UAC）が表示された場合は、**［はい］** をクリックして処理を許可します。
+
+![ユーザー アカウント制御（UAC）の確認](images/page-040_img-057-2.png)
+
+Gitの削除もチェックを入れた場合は、**［はい］** をクリックして処理を許可します。
+
+![ユーザー アカウント制御（UAC）の確認](images/page-040_img-057-3.png)
 
 ---
 
-### 6.9 アンインストール完了
+### 6.10 アンインストール完了
 
 アンインストールが正常に完了すると、次のメッセージが表示されます。
 
 ![アンインストール完了メッセージ](images/page-040_img-058.png)
 
-**「OK」** をクリックして画面を閉じます。
+**[OK]** をクリックして画面を閉じます。
 
 ---
 

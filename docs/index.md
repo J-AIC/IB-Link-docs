@@ -3,6 +3,7 @@
 
 IB-Link 操作マニュアル
 ## 更新履歴
+2026/07/08 モデル操作修正  
 2026/02/13 推奨モデル追記  
 2026/01/29 バージョン4.0対応  
 2025/12/12 モデル切り替えAPI追記  
@@ -39,32 +40,34 @@ IB-Link 操作マニュアル
    ⼤規模⾔語モデル（LLM）をPC上で実⾏・実験できるLLM利⽤アプリケーションです。
 ## 2.機能概要
    利⽤者向け機能と開発者向け機能が⽤意されています。
-   利⽤者向け機能 （D-アプリをご利⽤いただくための機能になります。）
-   モデル操作
-   起動・停⽌ （OS起動時に⾃動でIB-Linkは起動され利⽤可能状態になります。）
-   開発者向け機能
-   チャット
-   Runtime(ランタイム)設定
-   ログ操作
-   ドキュメント埋め込み機能
-   ⾳声⽂字起こし
-   データベース
-   API
+
+- 利⽤者向け機能 （D-アプリをご利⽤いただくための機能になります。）  
+  - モデル操作
+  - 起動・停⽌ （OS起動時に⾃動でIB-Linkは起動され利⽤可能状態になります。）
+
+- 開発者向け機能  
+  - チャット
+  - Runtime(ランタイム)設定
+  - ログ操作
+  - ドキュメント埋め込み機能
+  - ⾳声⽂字起こし
+  - データベース
+  - API
 
 
 
 ## 3.利⽤者向け機能
 ### 3.1 モデル操作
-#### 3.1.1 GGUF形式のLLMモデル操作
-「Models」タブでは、利⽤するGGUF形式のLLMモデルを検索・選択・ダウンロードできます。
-初期状態 デフォルトのモデルが選択され、使⽤可能な状態になっています。
-最適なモデル選定 速度重視の軽量モデル／精度重視の⼤型モデルを簡単に切り替え、⽤途に合った
-LLMを試せます。
-モデルバージョン管理 旧版も併存させて⽐較しながら検証できるので、アップグレード判定がスムー
-ズ。
 
-1. 「GGUF Models」タブをクリックすると、モデル管理画⾯が表⽰されます。
-   右側にモデルの詳細情報が表⽰されます。
+#### 3.1.1 GGUF形式のLLMモデル操作
+**「Models」** タブでは、利⽤するGGUF形式のLLMモデルを検索・選択・ダウンロードできます。  
+初期状態 デフォルトのモデルが選択され、使⽤可能な状態になっています。  
+最適なモデル選定 速度重視の軽量モデル／精度重視の⼤型モデルを簡単に切り替え、⽤途に合った
+LLMを試せます。  
+旧バージョンと新バージョンを比較しながら検証できるため、アップグレード判断が容易になります。
+
+1. **「GGUF Models」** タブをクリックすると、モデル管理画⾯が表⽰されます。  
+   右側にモデルの詳細情報が表⽰されます。  
    モデルは C:\Users\<ユーザー名>\.iblink\Models に保存されます。
 
 
@@ -77,8 +80,8 @@ LLMを試せます。
 
 
 2. モデルを検索する  
-   上部の検索バーにモデル名を⼊⼒すると、該当する候補が⼀覧に表⽰されます。
-   例︓Qwen3-0.6B と⼊⼒すると、該当するGGUFモデルがリストに出てきます。
+   上部の検索バーにモデル名を⼊⼒すると、該当する候補が⼀覧に表⽰されます。  
+   例︓「Qwen3-0.6B」 と⼊⼒すると、該当するGGUFモデルがリストに出てきます。  
    絞り込み可能です（部分⼀致）。
 
 
@@ -90,8 +93,8 @@ LLMを試せます。
 
 
 
-3. 任意のモデルをクリックすると、右側にモデル情報が表⽰されます。
-   作成者、種類、ファイルサイズ、作成⽇、最終更新⽇などが確認可能です。
+3. 任意のモデルをクリックすると、右側にモデル情報が表⽰されます。  
+   作成者、種類、ファイルサイズ、作成⽇、最終更新⽇などが確認可能です。  
    複数のGGUFファイルがある場合、それぞれ選択できます。
 
 
@@ -103,8 +106,8 @@ LLMを試せます。
 
 
 
-4. 「Available GGUF Files」からダウンロードするファイルを選び、「Download Selected File」ボタンをクリックします。
-   ダウンロードの進捗が画⾯下に表⽰されます（例︓10.9%）。
+4. **「Available GGUF Files」** からダウンロードするファイルを選び、**[Download Selected File]** ボタンをクリックします。  
+   ダウンロードの進捗が画⾯下に表⽰されます（例︓15.1%）。  
    複数ファイルがある場合は、任意の精度（例︓q5_k, q8_0など）を選択できます。
 
 
@@ -117,9 +120,9 @@ LLMを試せます。
 
 
 5. ダウンロード完了メッセージ  
-   ダウンロードが完了すると、Donwloaded Modelsにモデルが表示されます。
-   保存先︓C:\Users\<ユーザー名>\.iblink\Models
-   チャット画⾯でモデルが使⽤可能になります。
+   ダウンロードが完了すると、「Donwloaded Models」にモデルが表示されます。  
+   保存先は、C:\Users\<ユーザー名>\.iblink\Modelsとなります。  
+   **「Service」** タブでは、ダウンロード済みのモデルを選択できます。
 
 
 ![図: 画像 1](images/page-007_img-001.png)
@@ -130,12 +133,12 @@ LLMを試せます。
 
 
 
-6. モデルの削除は、「Donwloaded Models」の削除対象のモデルを選択し、「Delete」をクリックします。
+6. モデルの削除は、「Donwloaded Models」の削除対象のモデルを選択し、**[Delete]** をクリックします。
 
 
 ![図: 画像 1](images/page-007_img-002.png)
 
-  OKをクリックすると削除されます。
+  **[はい]** をクリックすると、削除されます。
 
 ![図: 画像 1](images/page-007_img-003.png)
 
@@ -149,7 +152,7 @@ LLMを試せます。
 ![図: 画像 1](images/page-007_img-004.png)
 
 2. モデルのダウンロード開始  
-　 
+
 ![図: 画像 1](images/page-007_img-005.png)
 
 3. ダウンロードが完了すると、右の「Download Models」に表示されます。
@@ -160,7 +163,7 @@ LLMを試せます。
 
 ![図: 画像 1](images/page-007_img-007.png)
 
-5. 「Delete Models」をクリックします。 
+「Delete Models」をクリックします。 
 ![図: 画像 1](images/page-007_img-008.png)
 
 ---
@@ -220,10 +223,10 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 ### 3.2 モデル選択と起動⼿順
 ダウンロード済みのモデルを選択し、起動するための⼿順を解説します。
 
-1. 現在のモデル確認とチャット初期状態
-   IB-Linkが起動し、チャット画⾯でモデルが表⽰されている状態。
-   右上のStop Serverをクリックするとサーバが停⽌します。
-   Statusが Server stopped になれば停⽌状態になります。
+1. 現在のモデルと初期状態確認  
+   IB-Linkが起動し、**「Service」** タッグが表⽰されています。  
+   左上の「Server Status」は、サーバーの状態と利用するモデル名があります。  
+   状態が「Ready」となっても、サーバーを起動しなければ使⽤できません。
 
 
 ![図: 画像 1](images/page-008_img-001.png)
@@ -234,10 +237,10 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 
 
 
-2. サーバー停⽌後の状態
-   StatusがServer stopped の場合は機能しません。
-   モデルは選択済みでも、サーバーを起動しなければ使⽤できません。
-
+2. モデル選択  
+   **「Selected Model」** から、ダウンロード済みのモデルを選択できます。  
+   追加したモデルが表示されない場合は、**[Browse]** からモデルのファイルパスを指定し、**[Refresh models list]** をクリックします。  
+   初回利用時は、インストール時のモデルがデフォルトモデルとして使用されます。
 
 ![図: 画像 1](images/page-009_img-001.png)
 
@@ -247,10 +250,9 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 
 
 
-3. モデル選択⼿順  
-   画⾯上部の Model: ドロップダウンをクリックし、使⽤したいモデル（例︓Qwenやtinyswallow）を選びま
-   す。
-   .gguf 形式のモデルファイルから選べます。
+3. サーバー起動  
+   左上の **[Run Server]** をクリックすると、ローカルモデルのロードが始まります。  
+   「Status」は、「Starting model...」から **「Server running 」** になると、起動完了になります。
 
 
 ![図: 画像 1](images/page-010_img-001.png)
@@ -261,10 +263,10 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 
 
 
-4. サーバーを起動していないと以下のような警告が表⽰されます。  
-   To start chatting, either:
-   Run the local server (click 'Run Server' button)
-   Configure OpenAI API settings in the Runtime tab
+4. 起動状態確認
+   
+   画面上部に「LLM: Server running」と表示されている場合、サーバーは起動中です。  
+   **「Chat」** タッグ画面にAIからのメッセージが表示されていれば、AIモデルへの接続は完了しています。
 
 
 ![図: 画像 1](images/page-011_img-001.png)
@@ -275,31 +277,17 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 
 
 
-5. サーバーを起動する  
-   右上の Run Server ボタンをクリックすると、ローカルモデルのロードが始まります。
-   ステータス︓Loading model... → Server running になると起動完了になります。
-
-
-![図: 画像 1](images/page-012_img-001.png)
-
-
-
----
-
-
-
 ### 3.3 マルチモーダルモデル
 マルチモーダルモデルを使⽤する⼿順を記載します。  
 
-1. Models でモデルを検索
-   左側サイドバーで Models を開き、検索ボックスに次を⼊⼒します。
-   ggml-org/gemma-3-4b-it-qat-gguf
+1. Models でモデルを検索  
+   左側サイドバーで **「 Models」** タッグ を開き、検索ボックスに「ggml-org/gemma-3-4b-it-qat-gguf」を⼊⼒します。  
 2. リポジトリを選択して内容を確認  
-   検索結果から ggml-org/gemma-3-4b-it-gguf を選択します。右側の Model Information に基本情報と利⽤可能な GGUF ファイルが表⽰されます。  
-   Available GGUF Files に以下の 2 つが⾒えることを確認します。
-   gemma-3-4b-it-qat-Q4_0.gguf（約 2.35GB）
-   mmproj-model-f16-4B.gguf（約 0.79GB）
-
+   検索結果から「ggml-org/gemma-3-4b-it-gguf」 を選択します。  
+   右側の **「Model Information」** に基本情報と利⽤可能な GGUF ファイルが表⽰されます。  
+   「Available GGUF Files」に以下の 2 つが⾒えることを確認します。  
+   　・**gemma-3-4b-it-qat-Q4_0.gguf** （約 2.35GB）  
+   　・**mmproj-model-f16-4B.gguf** （約 0.79GB）
 
 ![図: 画像 1](images/page-013_img-001.png)
 
@@ -309,10 +297,9 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 
 
 
-3. Gemma 本体（Q4_0）をダウンロード  
-   gemma-3-4b-it-qat-Q4_0.gguf を選択し、右下の Download Selected GGUF File をクリック。進捗が下部に表⽰されます。  
-   ダウンロード完了メッセージが出るまで待ちます。
-
+3. Gemma 本体（Q4_0）とmmproj（投影モデル）ダウンロード  
+   「gemma-3-4b-it-qat-Q4_0.gguf」 を選択し、右下の **[Download Selected GGUF File]** をクリックします。  
+   進捗が下部に表⽰されます。すべてのファイルのダウンロード完了メッセージが出るまで待ちます。
 
 ![図: 画像 1](images/page-014_img-001.png)
 
@@ -325,58 +312,53 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 
 
 
-4. mmproj（投影モデル）をダウンロード  
-   続けて mmproj-model-f16-4B.gguf を選択して同様にダウンロードします。
-   完了を確認します。
-
+4. ダウンロード結果確認  
+   ダウンロード済みのモデルは、左側の **「Downloaded Models」** に表示されます
 
 ![図: 画像 1](images/page-015_img-001.png)
 
 
-![図: 画像 2](images/page-015_img-002.png)
-
-
 
 ---
 
 
 
-5. ローカルサーバーを停⽌  
-   左側サイドバーで Chat を開きます。 右上の Stop Server をクリックしてサーバーを起動します。ステータスが Server stopped になることを確認します。  
-   上部の Model ドロップダウンから gemma-3-4b-it-qat-Q4_0.gguf を選択します。  
-   <>アイコンを押下して、詳細設定ページを開きます。
-   Custom Arguments に mmproj を追加します︓
-
+5. Custom Argument追加  
+   左側サイドバーで **「Server」** タッグを開きます。   
+   **「Selected Models」** から **「gemma-3-4b-it-qat-Q4_0.gguf」** を選択します。  
 
 ![図: 画像 1](images/page-016_img-001.png)
 
+　画面下部までスクロールし、Custom Argumentsの設定欄を表示します。  
+　**[Add Custom Argument」** をクリックし、mmproj(投影モデル) を追加します。  
+　　・**「--argument」** 欄に、 **「 --mmproj」** を入力します。  
+　　・**「value」** 欄に、 「C:\Users\ <ユーザー名>\\.iblink\Models\mmproj-model-f16-4B.gguf」 を⼊⼒します（モデルと同じディレクトリにある前提・相対指定が可能です）。
 
 ![図: 画像 2](images/page-016_img-002.png)
 
+　**[Save Settings]** をクリックし、保存完了メッセージが表示されます。  
+　「Command Preview」に、**「--mmproj C:\Users\...\mmproj-model-f16-4B.gguf」** が含まれていることを確認します。  
+
+![図: 画像 1](images/page-016_img-003.png)
 
 
----
+
+------------------
 
 
 
-追加ボタン（Add Custom Argument）を押し、名前に --mmproj、値に C:\Users\<ユーザー名
 
->\.iblink\Modelsmmproj-model-f16-4B.gguf を⼊⼒
->（モデルと同じディレクトリにある前提・相対指定が可能です）
->Save Setting をクリック
->プレビュー（Command Preview）に --mmproj "mmproj-model-f16-4B.gguf" が含まれていることを確認します。  
+6. ローカルサーバーを再起動  
+   「Custom Argument」を保存すると、**「Settings saved. Changes take effect on next server start.（次回から変更内容が有効になる）」** というメッセージが表示されます。  
+   左側上の **[Run Server]** をクリックし、サーバーを再起動します。
 
-6. ローカルサーバーを起動
-   右上の Run Server をクリックしてサーバーを起動します。ステータスが Server running になったら、下部
-   の⼊⼒欄からチャットを開始できます。
-7. D-Appを再起動してください。
-   うまくいかないときは、モデルが⾒つからない/読み込めないDownload Location（…\.iblink\Models）にファイルがあるか確認します。  
-   モデル名の拡張⼦が .gguf で⼀致しているか確認します。  
-   mmproj が効いていない  
-   Custom Arguments に --mmproj mmproj-model-f16-4B.gguf が⼊っているか、Command Preview に反映されているか確認します。  
+![図: 画像 2](images/page-016_img-004.png)
 
 
-![図: 画像 1](images/page-017_img-001.png)
+
+7. うまくいかないときは、D-Appを再起動してください。  
+   モデルが⾒つからない/読み込めないの場合は、Download Location（…\.iblink\Models）にファイルがあるか確認します。または、モデル名の拡張⼦が **.gguf**  で⼀致しているか確認します。  
+   mmproj が効いていない場合は、「Custom Arguments」 に **「--mmproj C:\Users...\mmproj-model-f16-4B.gguf」** が正しく⼊っているか、「Command Preview 」に反映されているか確認します。  
 
 
 
@@ -387,10 +369,12 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 ### 3.4 IB-Link 停⽌⼿順
 
 1. IB-Linkが起動中であることを確認  
-   IB-Link の画⾯右上にある Status: Server running を確認します。
-2. 「Stop Server」ボタンをクリック  
-   上部の「Stop Server」ボタンをクリックして、ローカルサーバを停⽌します。
+   IB-Linkの **「Chat」** 画⾯の上にある **「LLM: Server running」** を確認します。
 
+![図: 画像 1](images/page-017_img-001.png)
+
+2.  **[Stop Server]** ボタンをクリック  
+   **「Service」** タッグに切り替え、 **[Stop Server]** ボタンをクリックして、ローカルサーバを停⽌します。
 
 ![図: 画像 1](images/page-018_img-001.png)
 
@@ -401,17 +385,22 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 
 
 3. IB-Link停⽌を確認  
-   「Status」が Server stopped に変わっていることを確認します。  
-4. タスクトレイから IB-Link を終了（必要に応じて）  
-   タスクバーのトレイアイコンから IB-Link を右クリックし、Exit を選択します。  
-
+   「Status」が **「Server stopped」** に変わっていることを確認します。
 
 ![図: 画像 1](images/page-019_img-001.png)
+
+4. タスクトレイから IB-Link を終了（必要に応じて）  
+   タスクバーのトレイアイコンから IB-Link を右クリックし、 **[Exit]** を選択します。  
+
+
+
 
 
 ![図: 画像 2](images/page-019_img-002.png)
 
 
+
+------------------
 
 
 
@@ -421,61 +410,61 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 
 #### 3.5.1 事前確認
 
-- IB-Link を起動し、左メニューの `Setup` を開きます。
-- 画面下部の `Activity Log` に失敗理由（例：ネットワークエラー、依存関係の導入失敗など）が表示されている場合は、先に内容を確認します。
+- IB-Link を起動し、左メニューの **「Setup」** を開きます。
+- 画面下部の **「Activity Log」** に失敗理由（例：ネットワークエラー、依存関係の導入失敗など）が表示されている場合は、先に内容を確認します。
 
 #### 3.5.2 ネットワークエラー（Prerequisites）が出る場合
 
 依存コンポーネント（例：Visual C++ Redistributable）の取得でネットワークが必要になる場合があります。
 
-1. `Network Connection Required` の警告が表示されたら、ネットワーク接続を確認します。
-2. 右側の `Retry` をクリックして再試行します。
-3. 繰り返し失敗する場合は、警告内に表示されるダウンロード URL から手動導入し、再度 `Retry` をクリックします。
+1. **「Network Connection Required」** の警告が表示されたら、ネットワーク接続を確認します。
+2. 右側の **[Retry]** をクリックして再試行します。
+3. 繰り返し失敗する場合は、警告内に表示されるダウンロード URL から手動導入し、再度 **[Retry]** をクリックします。
 
 ![図: ネットワーク接続が必要](images/page-040_img-060.png)
 
 #### 3.5.3 再イニシャライズ（再実行）の実施
 
-1. 左メニューから `Setup` を開き、`Initialization Complete`（または Setup 画面）まで進んでいることを確認します。
-2. `Re-run Initialization Steps` で、再実行したいステップにチェックを入れます。
-3. `Re-initialize Selected` をクリックして再実行します。
+1. 左メニューから **[Setup]** を開き、「Initialization Complete（または Setup 画面）」まで進んでいることを確認します。
+2.  **「Re-run Initialization Steps」** で、再実行したいステップにチェックを入れます。
+3. **[Re-initialize Selected]** をクリックして再実行します。
 
 ![図: 再実行ステップ選択（全体）](images/page-040_img-061.png)
 
 ##### 3.5.3.1 Prerequisites（前提条件）を再実行する例
 
-1. `Prerequisites` にチェックを入れます。
-2. `Re-initialize Selected` をクリックします。
+1.  **[Prerequisites]** にチェックを入れます。
+2.  **[Re-initialize Selected]** をクリックします。
 
 ![図: Prerequisites を選択](images/page-040_img-062.png)
 
-実行中はステップが `In Progress` になり、進捗とログが更新されます。
+実行中はステップが「In Progress」になり、進捗とログが更新されます。
 
 ![図: Prerequisites 再実行中](images/page-040_img-063.png)
 
-完了すると当該ステップが `Done`（緑のチェック）になります。
+完了すると当該ステップが 「Done」（緑のチェック）になります。
 
 ![図: Prerequisites 完了](images/page-040_img-064.png)
 
 ##### 3.5.3.2 Whisper を再実行する例
 
-1. `Whisper` にチェックを入れます。
-2. `Re-initialize Selected` をクリックします。
+1.  **[Whisper]** にチェックを入れます。
+2.  **[Re-initialize Selected]** をクリックします。
 
 ![図: Whisper を選択](images/page-040_img-065.png)
 
-実行中は `Whisper Setup` が `In Progress` になり、進捗が表示されます。
+実行中は Whisper Setup が 「In Progress」になり、進捗が表示されます。
 
 ![図: Whisper 再実行中](images/page-040_img-066.png)
 
-完了すると `Whisper` が `Done` になります。
+完了すると Whisperが「Done」になります。
 
 ![図: Whisper 完了](images/page-040_img-067.png)
 
 ##### 3.5.3.3 Models（Chat Model）を再実行する例
 
-1. `Models` にチェックを入れます。
-2. `Re-initialize Selected` をクリックします。
+1.  **[Models]** にチェックを入れます。
+2.  **[Re-initialize Selected]** をクリックします。
 
 ![図: Models を選択](images/page-040_img-068.png)
 
@@ -483,23 +472,22 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 
 ![図: Models 再実行中](images/page-040_img-069.png)
 
-完了すると `Models` が `Done` になります。
+完了するとModelsが「Done」になります。
 
 ![図: Models 完了](images/page-040_img-070.png)
 
 #### 3.5.4 再実行がうまくいかない場合の確認ポイント
 
-- **ログ確認**: `Setup` 画面の `Activity Log` を確認し、失敗要因（ネットワーク、権限、容量、依存導入など）を切り分けます。  
-  例：`C:\Users\<ユーザー名>\.iblink\logs\initialization_*.log`
+- **ログ確認**: 「Setup」 画面のActivity Logを確認し、失敗要因（ネットワーク、権限、容量、依存導入など）を切り分けます。  
+  例：「C:\Users\<ユーザー名>\.iblink\logs\initialization_*.log」
 - **ネットワーク**: 企業プロキシ／FW 環境では外部取得がブロックされることがあります。必要に応じて手動導入後に再実行します。
 - **権限**: 依存導入で管理者権限が必要になることがあります。
-- **ディスク容量**: `Models` 再実行はモデル取得で容量が必要です。
+- **ディスク容量**: 「Models」再実行はモデル取得で容量が必要です。
 
 ## 4. 開発者向け機能
 ### 4.1 チャットの使い⽅
-5. チャットの新規作成
-   左上の New Chat ボタンをクリックすると、新しい会話が作成されます。
-
+1. チャットの新規作成
+   左上の **[New Chat]**  ボタンをクリックすると、新しい会話が作成されます。
 
 ![図: 画像 1](images/page-020_img-001.png)
 
@@ -512,7 +500,6 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 2. メッセージの⼊⼒と送信  
    下部のテキストボックスにメッセージを⼊⼒し、右側の⻘い⽮印ボタンをクリックして送信します。  
 
-
 ![図: 画像 1](images/page-021_img-001.png)
 
 
@@ -524,7 +511,6 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 3. 応答の確認
    アシスタントの返信が緑⾊の背景で表⽰されます。
 
-
 ![図: 画像 1](images/page-022_img-001.png)
 
 
@@ -534,20 +520,19 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 
 
 ### 4.2 Runtime 設定
-Runtime タブでは、ローカルモデルの実⾏に必要な Llamaサーバー設定 と API設定 を構成できます。
-初期状態 デフォルトの Llama が選択され、使⽤可能な状態になっています。
-ハードウェアに合わせた最適化 ⾃PCの命令セットに合う Llama バイナリを選ぶことで推論速度を最⼤化できます。 
-なお、Embedding APIは機能としては提供しておりません。 
+**「Runtime」** タブでは、ローカルモデルの実⾏に必要な Llamaサーバー設定 と API設定 を構成できます。  
+初期状態 デフォルトの Llama が選択され、使⽤可能な状態になっています。  
+ハードウェアに合わせた最適化 ⾃PCの命令セットに合う Llama バイナリを選ぶことで推論速度を最⼤化できます。   
+なお、Embedding APIは機能としては提供して **おりません** 。  
+Llamaサーバーの設定するする⼿順を記載します。
 
-1. Llama Server 設定タブ
-   ローカル実⾏⽤ Llama サーバーの .exe 実⾏パスを指定し、任意のバージョンを選択またはダウンロードできます。  
-2. 操作⼿順
-3. llama-server.exe を指定
-   Browse ボタンで任意のバイナリファイルを選択
-4. Select from Downloaded Servers から⾃動抽出されたバージョンを選択するとそのパスが有効になります。  
-5. 必要に応じて Release Tag と Zip File Name を⼊⼒し、モデルをダウンロードします。  
-   例: b5085, llama-b5085-bin-win-avx2-x64
-
+1. **「Llama Server」** 設定タブを開く  
+   　ローカル実⾏⽤ Llama サーバーの .exe 実⾏パスを指定し、任意のバージョンを選択またはダウンロードできます。  
+3.  **「llama-server.exe」** を指定  
+   　**[Browse]** ボタンで任意のバイナリファイルを選択
+4.  **「Select from Downloaded Servers」** から⾃動抽出されたバージョンを選択するとそのパスが有効になります。  
+5. 必要に応じて **「Release Tag」** と **「Zip File Name」** を⼊⼒し、モデルをダウンロードします。  
+   例: 「b5085」、「llama-b5085-bin-win-avx2-x64」
 
 ![図: 画像 1](images/page-023_img-001.png)
 
@@ -559,15 +544,15 @@ Runtime タブでは、ローカルモデルの実⾏に必要な Llamaサーバ
 
 ### 4.3 Logs機能
 Server Logs の確認  
-上部タブから Server Logs を選択します。
+上部タブから **「Server Logs」** を選択します。  
 アプリ起動時の状態、モデルロード、OCR設定、バックグラウンドサービスの状態などが時系列で表⽰されます。  
 例: APIキーの読込、ローカルサーバの起動、OCR対象ディレクトリ数、エラー/警告 等。
-API Logs の確認  
-上部タブから API Logs を選択します。すべてのAPIログを⼀覧で確認できます。  
 
 
 ![図: 画像 1](images/page-025_img-001.png)
 
+API Logs の確認  
+上部タブから **「API Logs」** を選択します。すべてのAPIログを⼀覧で確認できます。
 
 ![図: 画像 2](images/page-025_img-002.png)
 
@@ -579,15 +564,15 @@ API Logs の確認
 
 API の絞り込み（Filter API）
 
-1. 画⾯上部の Filter API ドロップダウンをクリックします。
-2. All / Documents API / Embeddings API / Retriever API / Audio API などから対象を選択します。
-   Documents API のログを⾒る  
-   Documents API を選択すると、ドキュメント処理（OCR、分割、チャンク数、進捗％、成功/失敗件数、ストレージ使⽤量など）の詳細が確認できます。  
-   例:「Processed file」「Strategy: Sync」「Chunks」「Progress」「Succeeded/Failed」 などの⾏で処理結果を確認できます。  
+1. 画⾯上部の **「Filter API」** ドロップダウンをクリックします。
+2. All / Documents API / Embeddings API / Retriever API / Audio API / LlamaServer APIなどから対象を選択します。  
 
 
 ![図: 画像 1](images/page-026_img-001.png)
 
+Documents API のログの確認  
+**「Documents API」** を選択すると、ドキュメント処理（OCR、分割、チャンク数、進捗％、成功/失敗件数、ストレージ使⽤量など）の詳細が確認できます。  
+例:「Processed file」「Strategy: Sync」「Chunks」「Progress」「Succeeded/Failed」 などの⾏で処理結果を確認できます。  
 
 ![図: 画像 2](images/page-026_img-002.png)
 
@@ -597,19 +582,16 @@ API の絞り込み（Filter API）
 
 
 
-OCR=True/False、分割戦略、チャンク数、実⾏時間、リソース使⽤量
-（Storage/DB/Embeddings/Processing）等
-Embeddings API のログを⾒る
-Embeddings API を選択すると、トークン化、推論時間、バッチサイズ、メモリ使⽤量、⽣成された
+Embeddings API のログの確認  
+**「Embeddings API」** を選択すると、トークン化、推論時間、バッチサイズ、メモリ使⽤量、⽣成された
 埋め込み数などが確認できます。
-Retriever API のログを⾒る
-Retriever API を選択すると、問い合わせテキストに対する埋め込み⽣成、RDBクエリ（例: SELECT
-COUNT(*) FROM "DocumentEmbeddings"）実⾏、応答時間（ms）などが確認できます。
-共通操作（⾃動スクロール・差分のみ・保存/クリア）
 
 
 ![図: 画像 1](images/page-027_img-001.png)
 
+Retriever API のログの確認  
+**「Retriever API」** を選択すると、問い合わせテキストに対する埋め込み⽣成、RDBクエリ（例: SELECT
+COUNT(*) FROM "DocumentEmbeddings"）実⾏、応答時間（ms）などが確認できます。
 
 ![図: 画像 2](images/page-027_img-002.png)
 
@@ -617,19 +599,21 @@ COUNT(*) FROM "DocumentEmbeddings"）実⾏、応答時間（ms）などが確�
 
 ---
 
+共通操作（⾃動スクロール・差分のみ・保存/クリア）  
+
+- **[Auto-scroll]**: 新しいログが出ると⾃動で末尾へ追従します。⻑時間の監視に便利です。  
+- **[Changes Only]**: 変化のある⾏だけを表⽰してノイズを減らします。  
+- **[Status]**: 現在の稼働状態（例: Running (Healthy) (Standalone)）が表⽰されます。  
+- **[Refresh]**: 表⽰を更新します。  
+- **[Save Logs]** : 現在の表⽰内容をファイルに保存します（監査・共有⽤）。  
+- **[Clear Logs]** : 画⾯上のログ表⽰をクリアします（※サーバ側のログ消去とは異なる場合があります）。
+- **[Start/Stop/Restart API]** : 埋め込みやリトリーバー等のAPIサービスの起動/停⽌/再起動を⾏います（権
+  限・構成に依存）。    
 
 
-Auto-scroll: 新しいログが出ると⾃動で末尾へ追従します。⻑時間の監視に便利です。
-Changes Only: 変化のある⾏だけを表⽰してノイズを減らします。
-Status: 現在の稼働状態（例: Running (Healthy) (Standalone)）が表⽰されます。
-Refresh: 表⽰を更新します。
-Save Logs: 現在の表⽰内容をファイルに保存します（監査・共有⽤）。
-Clear Logs: 画⾯上のログ表⽰をクリアします（※サーバ側のログ消去とは異なる場合があります）。
-Start/Stop/Restart API: 埋め込みやリトリーバー等のAPIサービスの起動/停⽌/再起動を⾏います（権
-限・構成に依存）。
-トラブルシューティングのヒント
-エラーが出た時刻を基点に Server Logs と API Logs を併読し、原因箇所（起動直後・ドキュメント処理・埋め込み⽣成・検索処理など）を切り分けます。
-Filter API で対象を絞り、Changes Only をオンにして差分だけを追うと効率的です。
+
+トラブルシューティングのヒント  
+エラーが出た時刻を基点に Server Logs と API Logs を併読し、原因箇所（起動直後・ドキュメント処理・埋め込み⽣成・検索処理など）を切り分けます。Filter API で対象を絞り、Changes Only をオンにして差分だけを追うと効率的です。
 
 
 
@@ -639,13 +623,11 @@ Filter API で対象を絞り、Changes Only をオンにして差分だけを�
 
 ### 4.4 ドキュメント埋め込み
 
-1. 画⾯を開く
-2. IB-Link を起動し、左メニューから Embedding を開く。
-3. ルートフォルダを選択
-4. 左 Document Library の Root Directory で Browse… をクリックし、埋め込み対象フォルダを選択。
-5. ツリーに出たファイルへチェック（Select All でも可）。
-6. スキャンPDFはツリー上部の OCR を有効化。
-7. 埋め込み処理の開始
+1. IB-Link を起動し、左側サイドバーから **「Embedding」** タッグ を開きます。
+2. 左側の「Document Library」 の 「Root Directory」 で、 **[Browse…]** をクリックし、埋め込み対象フォルダを選択します。
+3. ツリーに出たファイルへチェックします（Select All でも可）。
+4. スキャンPDFはツリー上部の OCR を有効化します。
+5. 埋め込み処理を開始します。
 
 
 ![図: 画像 1](images/page-029_img-001.png)
@@ -659,12 +641,12 @@ Filter API で対象を絞り、Changes Only をオンにして差分だけを�
 
 
 
-1. Process をクリックして埋め込み開始。
-2. 進捗は下部 Embedding Progress に表⽰。
+1.  **[Process]**  をクリックして埋め込み開始。
+2. 進捗は下部「 Embedding Progress」に表⽰。
 3. 処理完了の確認
-4. 「Processing Complete」ダイアログが出たら OK。
-5. Documents to embed が 100% で、Completed Files に並んでいることを確認。
-   「Files processed: 0 (no new files needed processing)」は差分なし／対象外の意味。更新やOCR
+4.  **「Processing Complete」** ダイアログが出たら、処理成功です。
+5.  **「Documents to embed」** が **100%** で、「Completed Files」に並んでいることを確認します。  
+   **「Files processed: 0 (no new files needed processing)」** は差分なし／対象外の意味。更新やOCR
    設定、選択状態を確認。
 
 
@@ -679,11 +661,11 @@ Filter API で対象を絞り、Changes Only をオンにして差分だけを�
 
 
 
-5. 埋め込み済みドキュメントの選択
-6. 右 Embedded Documents で Refresh。
-7. 使いたいドキュメントにチェック（Select All も可）。不要なら Delete Selected。
-8. チャットで質問（検索）
-9. 上部 Chat に移動。
+5. 埋め込み済みドキュメントを選択します。
+6. 右 Embedded Documents で **[Refresh]** をクリックします。
+7. 使いたいドキュメントにチェックします（Select All も可）。不要なら、 **[Delete Selected]** をクリックします。
+8. チャットで質問（検索）します。
+9. 上の中央の **「Chat」** に移動。
 
 
 ![図: 画像 1](images/page-031_img-001.png)
@@ -697,7 +679,7 @@ Filter API で対象を絞り、Changes Only をオンにして差分だけを�
 
 
 
-2. 右で選択したドキュメントを根拠に回答されるので、質問を⼊⼒して送信。
+2. 右で選択したドキュメントを根拠に回答されるので、質問を⼊⼒して送信します。
 
 
 ![図: 画像 1](images/page-032_img-001.png)
@@ -708,15 +690,15 @@ Filter API で対象を絞り、Changes Only をオンにして差分だけを�
 ### 4.5 イニシャライズ・データベースセットアップ
 
 概要
-イニシャライズ状態を確認し、PostgreSQL の接続設定（Database Connection Setup）を行って、接続テスト成功までを確認する。
+イニシャライズ状態を確認し、PostgreSQL の接続設定 **「Database Connection Setup」** を行って、接続テスト成功までを確認する。
 
 
 ---
 
-1. 左メニューから **Setup** を開く。
-2. 画面上部のセットアップステップがすべて **Done** になっていることを確認する。  
+1. 左メニューから **「Setup」** を開きます。
+2. 画面上部のセットアップステップがすべて「Done」になっていることを確認する。  
    - Prerequisites / Database / App Setup / Whisper / Models / Finalize
-3. **Initialization Complete** が表示され、進捗が **100%** になっていることを確認する。
+3. 「Initialization Complete」が表示され、進捗が100%になっていることを確認する。
 
 ![IB-Link Setup 完了画面](images/page-033_img-001.png)
 
@@ -730,49 +712,49 @@ Filter API で対象を絞り、Changes Only をオンにして差分だけを�
 
 #### 4.5.2 Database Settings（タイムゾーン設定）
 
-1. **Database Settings** の **Time Zone Settings** でタイムゾーンを選択する。  
-   - 例：`Asia/Tokyo`
-2. **Apply** をクリックして反映する。
+1. Database Settingsの **Time Zone Settings** でタイムゾーンを選択します。  
+   - 例：「Asia/Tokyo」
+2.  **[Apply]** ボダンをクリックして反映します。
 
-![Time Zone Settings](images/page-033_img-001.png)
+![Time Zone Settings](images/page-034_img-002.png)
 
 ---
 
 #### 4.5.3 Database Connection Setup（接続設定）
 
-1. **Database Actions** の **Setup / Fix Database Connection** をクリックする。
-2. **Database Connection Setup** 画面が表示されることを確認する。
+1. Database Actionsの **[Setup / Fix Database Connection]** をクリックします。
+2.  **「Database Connection Setup」**  画面が表示されることを確認します。
 
 ![Database Connection Setup（入力前）](images/page-033_img-002.png)
 
-3. 接続情報を入力する
-以下の項目を入力する（画像の例）：
+3. 接続情報を入力します
+以下の項目を入力します（画像の例）：
 
-- **Host**: `localhost`
-- **Port**: `5432`
-- **Database**: `iblink_wada_masanori`
-- **Username**: `postgres`
-- **Password**: （PostgreSQL のパスワード）
+-  **「Host」** : localhost
+-  **「Port」** : 5432
+-  **「Database」** : iblink_user
+-  **「Username」** : postgres
+-  **「Password」** : （PostgreSQL のパスワード）
 
 ![Database Connection Setup（入力中）](images/page-033_img-003.png)
 
-4. 接続テストを実行する
-5. **Test Connection** をクリックする。
-6. 画面下部に **「Connection successful! Server is reachable.」** と表示されることを確認する。
+4. 接続テストを実行します。
+5.  **[Test Connection]** をクリックします。
+6. 画面下部に **「Connection successful! Server is reachable.」** と表示されることを確認します。
 
 ![Connection successful 表示](images/page-033_img-004.png)
 
 #### 4.5.4 DBセットアップを実行する（必要な場合）
-- 接続テスト成功後、DB作成／初期化が必要な運用の場合は **Setup Database** をクリックする。  
+- 接続テスト成功後、DB作成／初期化が必要な運用の場合は **[Setup Database]** をクリックします。  
   ※既存DBに接続するだけの運用では不要な場合があります。
 
 ---
 
 #### 4.5.5 診断（任意）
-- **Database Actions** の **Run Diagnostics** をクリックすると、診断結果が表示される。
-- 画面上で **Connected to PostgreSQL database**（接続済み）表示を確認する。
+- 「Database Actions」の **[Run Diagnostics]** をクリックすると、診断結果が表示されます。
+- 画面上で **「Connected to PostgreSQL database（接続済み）」** の表示を確認します。
 
-![Diagnostics / Connected 表示](images/page-033_img-001.png)
+![Diagnostics / Connected 表示](images/page-036_img-001.png)
 
 
 ---
