@@ -1,4 +1,4 @@
-# IB-Link インストール手順書（v4.2）
+# IB-Link インストール手順書（v4.2.1）
 
 ## 1. 概要
 
@@ -146,19 +146,19 @@
 
 ### 3.13 ユーザー アカウント制御（UAC）の確認
 
-![UAC ダイアログ](images/page-040_img-013-2.png)
+<img src="images/page-040_img-013-2.png" alt="UAC ダイアログ" style="zoom:80%;" />
 
 1. インストール途中で、Windows の「ユーザー アカウント制御」ダイアログが表示される場合があります。
 2. 「このアプリがデバイスに変更を加えることを許可しますか？」と表示されたら、  
    発行元が **Microsoft Windows** であることを確認します。
-3. 問題なければ **［はい］** をクリックして処理を許可します。  
+3. 問題なければ **［Yes］** をクリックして処理を許可します。  
    （ここで［いいえ］を選択すると、必要な設定が完了せずインストールが失敗する可能性があります。）
 
 ---
 
 ### 3.14 セットアップ完了
 
-![Completing Setup](images/page-040_img-014.png)
+<img src="images/page-040_img-014.png" alt="Completing Setup" style="zoom:150%;" />
 
 1. 「Completing the IB Link Setup Wizard」画面が表示されたらインストール完了です。
 2. すぐに起動する場合は **Launch IB Link** にチェックが入っていることを確認し、**［Finish］** をクリックします。
@@ -178,7 +178,16 @@
 - 進行中は Activity Log に処理内容が表示されます。
 - **Skip Prerequisites (Not Recommended)** は通常使用しません。
 
----
+途中で、Windowsの「ユーザー アカウント制御」ダイアログが再度表示されることがあります。   
+
+<img src="images/page-040_img-015-001.png" style="zoom:80%;" />
+
+<img src="images/page-040_img-015-002.png" alt="page-040_img-015-002" style="zoom:80%;" />
+
+発行元を確認したうえで、**[Yes］** をクリックして処理を許可します。  
+（ここで［いいえ］を選択すると、必要な設定が完了せずインストールが失敗する可能性があります。）
+
+---------
 
 ### 4.2 Whisper のセットアップ
 
