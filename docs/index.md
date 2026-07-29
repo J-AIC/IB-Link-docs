@@ -68,7 +68,7 @@ LLMを試せます。
 旧バージョンと新バージョンを比較しながら検証できるため、アップグレード判断が容易になります。
 
 1. **「GGUF Models」** タブをクリックすると、モデル管理画⾯が表⽰されます。  
-   右側にモデルの詳細情報が表⽰されます。  
+   右側にモデルのModel Informationが表⽰されます。  
    モデルは C:\Users\<ユーザー名>\.iblink\Models に保存されます。
 
 
@@ -123,7 +123,7 @@ LLMを試せます。
 5. ダウンロード完了メッセージ  
    ダウンロードが完了すると、「Donwloaded Models」にモデルが表示されます。  
    保存先は、C:\Users\<ユーザー名>\.iblink\Modelsとなります。  
-   **「Service」** タブでは、ダウンロード済みのモデルを選択できます。
+   **「Downloaded Models」** タブでは、ダウンロード済みのモデルを選択できます。
 
 
 ![図: 画像 1](images/page-007_img-001.png)
@@ -229,7 +229,7 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 ### 3.2 モデル選択と起動⼿順
 #### 3.2.1 モデル選択操作
 
-**「Service」** タッグでは、ダウンロード済みのモデルを選択することができます。
+**「Service」** サイドバーでは、ダウンロード済みのモデルを選択することができます。
 
 1. 現在のモデル確認  
    IB-Linkが起動し、画面中央部に現在選択されているモデルが表示されます。![図: 画像 1](images/page-008_img-001.png)
@@ -241,8 +241,8 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 
 
 2. モデル選択  
-   **「Selected Model」** から、ダウンロード済みのモデルを選択できます。  
-   追加したモデルが表示されない場合は、**[Browse]** からモデルのファイルパスを指定し、**[Refresh models list]** をクリックします。  
+   **「Model Selection」** から、ダウンロード済みのモデルを選択できます。  
+   追加したモデルが表示されない場合は、**[Browse]** からモデルのファイルパスを指定し、**[フォルダーの選択]** をクリックします。  
    初回利用時は、インストール時のモデルがデフォルトモデルとして使用されます。
 
 ![図: 画像 1](images/page-009_img-001.png)
@@ -268,7 +268,7 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 
 2. LLMサーバー起動  
    左上の **[Run Server]** をクリックすると、選択されたモデルのロードが始まります。  
-   「Status」は、「Starting model...」から **「Server running 」** になると、起動完了になります。
+   「Status」は、「Ready - model...」から **「Server running 」** になると、起動完了になります。
 
 
 ![図: 画像 1](images/page-010_img-001.png)
@@ -280,8 +280,8 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 
 
 3. LLMサーバー起動状態確認  
-   **「Chat」** タッグ画面の上部に「LLM: Server running」と表示されている場合、LLMサーバーは稼働中です。  
-   AIからのメッセージが表示されていれば、AIモデルへの接続は完了しています。
+   **「Chat」** サイドバー画面の上部に「LLM: Server running」と表示されている場合、LLMサーバーは起動中です。  
+   画面にAIからのメッセージが表示されていれば、AIモデルへの接続は完了しています。
 
 
 ![図: 画像 1](images/page-011_img-001.png)
@@ -305,7 +305,7 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 
 2. Audioサーバー起動  
    左上の **[Start Audio Server]** をクリックすると、Audioサーバーが起動します。  
-   「Status」は、「Whisper server starting (model loading may take time)...」から **「Whisper server is running 」** になると、起動完了になります。
+   「Status」は、「Whisper server stopped」から **「Whisper server is running 」** になると、起動完了になります。
 
 ![](images/page-012_img-002.png)
 
@@ -316,7 +316,7 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 
 
 3. Audioサーバー起動状態確認  
-   **「Voice」** タッグ画面の上部に「Audio Server: Whisper server is running」と表示されている場合、Audioサーバーは稼働中です。
+   **「Voice」** サイドバー画面の上部に「Audio Server: Whisper server is running」と表示されている場合、Audioサーバーは起動中です。
 
 ![](images/page-012_img-003.png)
 
@@ -331,7 +331,7 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 マルチモーダルモデルを使⽤する⼿順を記載します。  
 
 1. Models でモデルを検索  
-   左側サイドバーで **「 Models」** タッグ を開き、検索ボックスに「ggml-org/gemma-3-4b-it-qat-gguf」を⼊⼒します。  
+   左側サイドバーで **「 Models」** を開き、検索ボックスに「ggml-org/gemma-3-4b-it-qat-gguf」を⼊⼒します。  
 2. リポジトリを選択して内容を確認  
    検索結果から「ggml-org/gemma-3-4b-it-gguf」 を選択します。  
    右側の **「Model Information」** に基本情報と利⽤可能な GGUF ファイルが表⽰されます。  
@@ -374,15 +374,15 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 
 
 5. Custom Argument追加  
-   左側サイドバーで **「Server」** タッグを開きます。   
-   **「Selected Models」** から **「gemma-3-4b-it-qat-Q4_0.gguf」** を選択します。  
+   左側サイドバーで **「Server」** を開きます。   
+   **「Model Selection」** から **「gemma-3-4b-it-qat-Q4_0.gguf」** を選択します。  
 
 ![図: 画像 1](images/page-016_img-001.png)
 
 　画面下部までスクロールし、Custom Argumentsの設定欄を表示します。  
 　**[Add Custom Argument」** をクリックし、mmproj(投影モデル) を追加します。  
 　　・**「--argument」** 欄に、 **「 --mmproj」** を入力します。  
-　　・**「value」** 欄に、 「C:\Users\ <ユーザー名>\\.iblink\Models\mmproj-model-f16-4B.gguf」 を⼊⼒します（モデルと同じディレクトリにある前提・相対指定が可能です）。
+　　・**「value」** 欄に、 「C:\Users\ <ユーザー名>\\.iblink\Models\gglm-org\gemma-3-4b-it-qat-GGUF\mmproj-model-f16-4B.gguf」 を⼊⼒します（モデルと同じディレクトリにある前提・相対指定が可能です）。
 
 ![図: 画像 2](images/page-016_img-002.png)
 
@@ -424,7 +424,7 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 ![図: 画像 1](images/page-017_img-001.png)
 
 2.  **[Stop Server]** ボタンをクリック  
-   **「Service」** タッグに切り替え、 **[Stop Server]** ボタンをクリックして、ローカルサーバを停⽌します。
+   **「Service」** に切り替え、 **[Stop Server]** ボタンをクリックして、ローカルサーバを停⽌します。
 
 ![図: 画像 1](images/page-018_img-001.png)
 
@@ -441,10 +441,6 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 
 4. タスクトレイから IB-Link を終了（必要に応じて）  
    タスクバーのトレイアイコンから IB-Link を右クリックし、 **[Exit]** を選択します。  
-
-
-
-
 
 ![図: 画像 2](images/page-019_img-002.png)
 
@@ -475,7 +471,7 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 
 #### 3.5.3 再イニシャライズ（再実行）の実施
 
-1. 左メニューから **[Setup]** を開き、「Initialization Complete（または Setup 画面）」まで進んでいることを確認します。
+1. 左サイドバーから **[Setup]** を開き、「Initialization Complete（または Setup 画面）」まで進んでいることを確認します。
 2.  **「Re-run Initialization Steps」** で、再実行したいステップにチェックを入れます。
 3. **[Re-initialize Selected]** をクリックして再実行します。
 
@@ -529,7 +525,7 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 #### 3.5.4 再実行がうまくいかない場合の確認ポイント
 
 - **ログ確認**: 「Setup」 画面のActivity Logを確認し、失敗要因（ネットワーク、権限、容量、依存導入など）を切り分けます。  
-  例：「C:\Users\<ユーザー名>\.iblink\logs\initialization_*.log」
+  例：「C:\Users\<ユーザー名>\.iblink\Logs\initialization_*.log」
 - **ネットワーク**: 企業プロキシ／FW 環境では外部取得がブロックされることがあります。必要に応じて手動導入後に再実行します。
 - **権限**: 依存導入で管理者権限が必要になることがあります。
 - **ディスク容量**: 「Models」再実行はモデル取得で容量が必要です。
@@ -570,11 +566,11 @@ Qualcomm版で利用できる推奨モデルを以下に示します。
 
 
 ### 4.2 Runtime 設定
-**「Runtime」** タブでは、ローカルモデルの実⾏に必要な Llamaサーバー設定 と API設定 を構成できます。  
+**「Runtime」** サイドバーでは、ローカルモデルの実⾏に必要な Llamaサーバー設定 と API設定 を構成できます。  
 初期状態 デフォルトの Llama が選択され、使⽤可能な状態になっています。  
 ハードウェアに合わせた最適化 ⾃PCの命令セットに合う Llama バイナリを選ぶことで推論速度を最⼤化できます。   
 なお、Embedding APIは機能としては提供して **おりません** 。  
-Llamaサーバーの設定するする⼿順を記載します。
+Llamaサーバーの設定する⼿順を記載します。
 
 1. **「Llama Server」** 設定タブを開く  
    　ローカル実⾏⽤ Llama サーバーの .exe 実⾏パスを指定し、任意のバージョンを選択またはダウンロードできます。  
@@ -593,7 +589,7 @@ Llamaサーバーの設定するする⼿順を記載します。
 
 
 ### 4.3 Logs機能
-Server Logs の確認  
+左サイドバーから**「Logs」** を開き、Server Logs の確認  
 上部タブから **「Server Logs」** を選択します。  
 アプリ起動時の状態、モデルロード、OCR設定、バックグラウンドサービスの状態などが時系列で表⽰されます。  
 例: APIキーの読込、ローカルサーバの起動、OCR対象ディレクトリ数、エラー/警告 等。
@@ -673,7 +669,7 @@ COUNT(*) FROM "DocumentEmbeddings"）実⾏、応答時間（ms）などが確�
 
 ### 4.4 ドキュメント埋め込み
 
-1. IB-Link を起動し、左側サイドバーから **「Embedding」** タッグ を開きます。
+1. IB-Link を起動し、左側サイドバーから **「Embedding」**  を開きます。
 2. 左側の「Document Library」 の 「Root Directory」 で、 **[Browse…]** をクリックし、埋め込み対象フォルダを選択します。
 3. ツリーに出たファイルへチェックします（Select All でも可）。
 4. スキャンPDFはツリー上部の OCR を有効化します。
